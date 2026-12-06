@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bloque de Recuerdos · Tu foto en piezas para armar</title>
-<meta name="description" content="Tu foto en piezas impresas en 3D que encastran, con nombres, fecha y base. La creás en la página, ves cómo queda y pagás la mitad.">
+<meta name="description" content="Tu foto en ladrillitos tipo lego impresos en 3D, con nombres, fecha y base. La creás en la página, ves cómo queda y pagás la mitad.">
 <meta property="og:title" content="Bloque de Recuerdos · Tu foto en piezas para armar">
-<meta property="og:description" content="Tu foto en piezas impresas en 3D que encastran, con nombres, fecha y base. La creás en la página, ves cómo queda y pagás la mitad.">
+<meta property="og:description" content="Tu foto en ladrillitos tipo lego impresos en 3D, con nombres, fecha y base. La creás en la página, ves cómo queda y pagás la mitad.">
 <meta property="og:image" content="bloque-1.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#faf7f3">
@@ -32,7 +32,7 @@
   <div class="pinfo">
     <span class="eyebrow">Hecho a pedido en Tucumán</span>
     <h1>Bloque de Recuerdos</h1>
-    <p class="sub">Tu foto favorita en piezas que encastran, con nombres, fecha y una base para que quede parado. Se arma pieza por pieza y ese momento ya es parte del regalo.</p>
+    <p class="sub">Tu foto favorita en ladrillitos tipo lego que se apilan uno encima del otro, con nombres, fecha y una base para que quede parado. Se arma pieza por pieza y ese momento ya es parte del regalo.</p>
     <div class="price"><b class="jsPrecio"></b><span>precio final, pagando por transferencia</span></div>
     <div class="sena">Hoy pagás la mitad: <b class="jsSena"></b>. El resto, cuando lo recibís.</div>
     <ul class="checks">
@@ -149,8 +149,8 @@
         <li><i>3</i><div>Una tarjeta con la foto y el orden de las piezas.</div></li>
       </ul>
       <div class="specs">
-        <div><b>9,6 × 13,2 cm</b>vertical</div>
-        <div><b>11,2 × 11,2 cm</b>cuadrado</div>
+        <div><b>9,6 × 12,5 cm</b>vertical</div>
+        <div><b>11,2 × 11,5 cm</b>cuadrado</div>
         <div><b>12,8 × 9,6 cm</b>horizontal</div>
         <div><b>1 cm</b>de espesor, más la base</div>
       </div>
@@ -201,13 +201,13 @@
 const {T, $, money, half, esc, toast} = window.Tienda;
 // precio segun las piezas: el "desafio" lleva mas horas de impresion
 const tier = () => Object.keys(FORMATS[S.formato].pz).map(Number).sort((a, b) => a - b).indexOf(S.piezas);
-const precioDe = i => { const b = T.bloque || {}; return (i === 2 ? b.desafio : b.precio) || b.precio || 0; };
+const precioDe = i => { const b = T.bloque || {}; return (i >= 1 ? b.desafio : b.precio) || b.precio || 0; };
 const PRECIO = () => precioDe(tier());
 
 // ======================================================================= estado (mismos nombres que la Fabrica)
-const UNIT = 16, RES = 0.2; let ROW = 22;
+const UNIT = 8, RES = 0.2; let ROW = 9.6;
 const S = {img: null, src: null, offY: 0, offX: 0, zoom: 1.0, ctr: 1.1, brt: 0, names: "", top: false, sep: 0.14,
-  date: "", msg: "", heart: true, cols: 6, rows: 6, dot: 1.0, fit: "suelto", dep: 10, sty: "gris", font: "Great Vibes", piezas: 12, num: true,
+  date: "", msg: "", heart: true, cols: 12, rows: 13, dot: 1.0, fit: "medio", dep: 10, sty: "gris", font: "Great Vibes", piezas: 32, num: true,
   formato: "v", encuadre: "completa", estilo: "natural", marco: false, bisel: true, colLetras: "negro", colCorazon: "rojo"};
 const W = () => S.cols * UNIT, H = () => S.rows * ROW;
 const NX = () => Math.round(W() / RES), NY = () => Math.round(H() / RES);
@@ -216,10 +216,9 @@ function panelBitmap() { return panelLevels(); }
 
 /* Copiado tal cual de la Fabrica de Bloques: la vista previa sale igual a lo que se imprime */
 const FORMATS={
-  v:{nombre:"Vertical", cols:6, pz:{8:{rows:4,row:33,a:[4,2],b:[2,4]}, 12:{rows:6,row:22,a:[4,2],b:[2,4]}, 27:{rows:11,row:12}}},
-  c:{nombre:"Cuadrado", cols:7, pz:{8:{rows:4,row:28,a:[4,3],b:[3,4]}, 14:{rows:7,row:16,a:[4,3],b:[3,4]}, 24:{rows:8,row:14,a:[3,2,2],b:[2,2,3]}}},
-  h:{nombre:"Horizontal", cols:8, pz:{8:{rows:4,row:24,a:[5,3],b:[3,5]}, 12:{rows:6,row:16,a:[5,3],b:[3,5]}, 24:{rows:8,row:12,a:[3,3,2],b:[2,3,3]}}},
-  v0:{nombre:"Vertical 96 x 120 (viejo)", cols:6, oculto:true, pz:{8:{rows:4,row:30,a:[4,2],b:[2,4]}, 12:{rows:6,row:20,a:[4,2],b:[2,4]}, 25:{rows:10,row:12}}}
+  v:{nombre:"Vertical", cols:12, rows:13, pz:{32:{a:[6,6],b:[3,6,3]}, 45:{a:[4,4,4],b:[2,4,4,2]}}},
+  c:{nombre:"Cuadrado", cols:14, rows:12, pz:{30:{a:[7,7],b:[4,6,4]}, 48:{a:[4,3,4,3],b:[2,4,4,4]}}},
+  h:{nombre:"Horizontal", cols:16, rows:10, pz:{25:{a:[8,8],b:[4,8,4]}, 45:{a:[4,4,4,4],b:[2,4,4,4,2]}}}
 };
 const ESTILOS={
   natural:{nombre:"Natural", c:1, b:0, gam:1, shp:0.55, loc:0},
@@ -245,7 +244,7 @@ function applyPreset(){
   const F=FORMATS[S.formato]||FORMATS.v; S.formato=FORMATS[S.formato]?S.formato:"v";
   if(!F.pz[S.piezas]){ const ks=Object.keys(F.pz).map(Number).sort((a,b)=>a-b);
     S.piezas=ks.reduce((b,k)=>Math.abs(k-S.piezas)<Math.abs(b-S.piezas)?k:b,ks[0]); }
-  const p=F.pz[S.piezas]; S.cols=F.cols; S.rows=p.rows; ROW=p.row;
+  S.cols=F.cols; S.rows=F.rows; ROW=9.6;
 }
 function partition(n,bigFirst){
   const out=[]; let r=n;
@@ -256,7 +255,7 @@ function partition(n,bigFirst){
 }
 function rowParts(r){
   const p=(FORMATS[S.formato]||FORMATS.v).pz[S.piezas];
-  return p.a ? (r%2===0 ? p.a : p.b) : partition(S.cols, r%2===0);
+  return r%2===0 ? p.a : p.b;
 }
 function autoFormat(img){
   const ar=img.width/img.height, keep=[S.formato,S.piezas];
@@ -565,10 +564,10 @@ function cardCanvas(){
     g.fillText(String(NUM.get(r+","+u0)),cx_,cy_+2);
   }
   g.textBaseline="alphabetic";
-  const steps=[["1","Poné la base en la mesa, con los encastres para arriba."],
-    ["2","Apoyá la pieza 1 justo adelante de su lugar y empujala hacia atrás hasta que quede pareja."],
+  const steps=[["1","Poné la base en la mesa, con los pitutos para arriba."],
+    ["2","Apoyá la pieza 1 sobre los pitutos y apretala hasta que quede pareja, como un lego."],
     ["3","Seguí en orden hasta la "+layout().length+", de abajo hacia arriba. Cada pieza tiene su número atrás."],
-    ["4","Para desarmarla, deslizá cada pieza hacia adelante, empezando por la de arriba."]];
+    ["4","Para desarmarla, sacá las piezas de a una, empezando por la de arriba."]];
   let y=236+boxH+110; const ix=50, iw=CW-100;
   for(const [n,s] of steps){
     g.beginPath(); g.arc(ix+30,y-14,28,0,Math.PI*2); g.fillStyle="#d65c18"; g.fill();
@@ -587,7 +586,7 @@ function cardCanvas(){
 applyPreset();
 const FMT_TXT = {v: "Vertical", c: "Cuadrado", h: "Horizontal"};
 const ENC_TXT = {completa: "Foto completa", llenar: "Llenar todo"};
-const PZ_TXT = [["Fácil", "Piezas grandes. Se arma en un par de minutos."], ["La más elegida", "Ni muy fácil ni muy difícil. Ideal para regalar."], ["Desafío", "Piezas más chicas, para los que disfrutan armar."]];
+const PZ_TXT = [["La más elegida", "Ladrillos largos. Ni muy fácil ni muy difícil, ideal para regalar."], ["Desafío", "Ladrillos más chicos, para los que disfrutan armar."]];
 const cm = mm => (mm / 10).toLocaleString("es-AR", {maximumFractionDigits: 1});
 let recomendado = "v", showParts = false;
 
@@ -720,7 +719,7 @@ function renderChips() {
   $("bColHWrap").style.display = S.heart ? "" : "none";
   const ks = Object.keys(FORMATS[S.formato].pz).map(Number).sort((a, b) => a - b);
   $("bPiezas").innerHTML = ks.map((n, i) => `<button type="button" class="opt${n === S.piezas ? " on" : ""}" data-n="${n}"><span class="dot"></span>
-    <span class="tx"><b>${n} piezas${i === 1 ? '<span class="bdg">Recomendado</span>' : ""}</b><span>${PZ_TXT[i][0]}. ${PZ_TXT[i][1]}</span></span><span class="pp">${money(precioDe(i))}</span></button>`).join("");
+    <span class="tx"><b>${n} piezas${i === 0 ? '<span class="bdg">Recomendado</span>' : ""}</b><span>${PZ_TXT[i][0]}. ${PZ_TXT[i][1]}</span></span><span class="pp">${money(precioDe(i))}</span></button>`).join("");
   $("bPiezas").querySelectorAll(".opt").forEach(b => b.onclick = () => { S.piezas = +b.dataset.n; applyPreset(); renderChips(); refresh(); });
   precios();
   $("bParts").classList.toggle("on", showParts);
@@ -790,17 +789,18 @@ ped = Tienda.pedido({
 // ======================================================================= textos fijos
 Tienda.galeria([
   {src: "bloque-1.jpg", alt: "Bloque de Recuerdos armado"},
-  {src: "bloque-2.jpg", alt: "Bloque de Recuerdos impreso", tag: "Foto real"},
+  {src: "bloque-2.jpg", alt: "Bloque de Recuerdos de frente"},
   {video: {poster: "bloque-poster.jpg", mp4: "bloque-video.mp4", webm: "bloque-video.webm"}, alt: "Video del bloque"},
-  {src: "bloque-3.jpg", alt: "Detalle de las piezas"},
-  {src: "bloque-4.jpg", alt: "Las piezas sueltas"},
-  {src: "bloque-5.jpg", alt: "El bloque sobre su base"}
+  {src: "bloque-3.jpg", alt: "Se arma como un lego"},
+  {src: "bloque-6.jpg", alt: "Pitutos arriba y huecos abajo"},
+  {src: "bloque-4.jpg", alt: "Cada pieza con su número atrás"},
+  {src: "bloque-5.jpg", alt: "Con la tarjeta de armado"}
 ]);
 const dem = T.demora || "pocos días";
 Tienda.faq($("faq"), [
   ["¿Cómo funciona?", "Subís tu foto en esta página, elegís el formato, los textos y los colores, y ves cómo queda. Pagás la mitad y lo imprimimos en 3D."],
   ["¿Viene armado?", "Viene en piezas, para que lo arme quien lo recibe. Cada pieza tiene su número atrás y viene una tarjeta con el orden. Si lo querés armado, avisanos en el pedido."],
-  ["¿Cuánto mide?", "Vertical: 9,6 × 13,2 cm. Cuadrado: 11,2 × 11,2 cm. Horizontal: 12,8 × 9,6 cm. Tiene 1 cm de espesor y la base suma 1,4 cm abajo."],
+  ["¿Cuánto mide?", "Vertical: 9,6 × 12,5 cm. Cuadrado: 11,2 × 11,5 cm. Horizontal: 12,8 × 9,6 cm. Tiene 1 cm de espesor y la base suma 0,6 cm abajo."],
   ["¿Es en color?", "La foto sale en blanco y negro, con grises que se forman con capas de plástico blanco sobre negro. Las letras y el corazón pueden ir en negro, rojo, naranja o violeta."],
   ["¿Va a quedar igual a la vista previa?", "Muy parecido. La vista previa sale del mismo programa que usamos para imprimir, pero al ser una impresión 3D los tonos y los bordes pueden variar un poquito."],
   ["¿Qué fotos quedan mejor?", "Fotos nítidas, con buena luz y caras que se vean grandes. Si la foto es oscura, probá el estilo Luminosa o subí la luz."],
