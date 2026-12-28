@@ -768,7 +768,7 @@ ped = Tienda.pedido({
     const texto = [S.names.trim() ? `Nombres "${S.names.trim()}" con letra ${S.font}` : "Sin nombres", S.date.trim() ? `Fecha "${S.date.trim()}"` : "Sin fecha",
       S.msg.trim() ? `Frase "${S.msg.trim()}"` : "Sin frase", `Letras en ${S.colLetras}`, S.heart ? `Corazón en ${S.colCorazon}` : "Sin corazón"].join(" · ");
     return {
-      "1 - QUE IMPRIMIR EN 3D": `Abrí la Fábrica de Bloques y tocá "Abrir un pedido de la página". Elegí el archivo "${id} - abrir en la Fabrica.json" de este mail y se descarga el ZIP. Imprimí 1-LADRILLOS-listo-para-imprimir.3mf (una bandeja) y 2-BASE.stl (en blanco).`,
+      "1 - QUE IMPRIMIR EN 3D": `Abrí la Fábrica de Bloques y tocá "Abrir un pedido de la página". Elegí el archivo "${id} - abrir en la Fabrica.json" de este mail y se descarga un solo archivo para Bambu Studio, con 3 placas: 1 la prueba del clic, 2 la foto y 3 la base.`,
       "2 - ROLLOS EN EL AMS": slotsAMS(),
       "3 - QUE IMPRIMIR EN PAPEL FOTOGRAFICO": `"${id} - tarjeta de armado 10x15.jpg" (adjunta) en papel fotográfico 10 x 15. Va adentro de la caja.`,
       "4 - COMO LO PIDIO": `${FMT_TXT[S.formato]} de ${cm(W())} x ${cm(H())} cm · ${layout().length} piezas · estilo ${ESTILOS[S.estilo].nombre} · ${ENC_TXT[S.encuadre].toLowerCase()}${S.marco ? " · con marco" : ""}`,
